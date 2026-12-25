@@ -7,6 +7,12 @@
 **Cinematic frame-by-frame scroll storytelling for global shipping, live AIS telemetry, and ocean trade intelligence.**
 
 <p>
+  <a href="https://ship-website.netlify.app/" target="_blank">
+    <img src="https://img.shields.io/badge/Live_Demo-ship--website.netlify.app-00C7B7?style=for-the-badge&logo=netlify&logoColor=white" alt="Live Demo on Netlify" />
+  </a>
+</p>
+
+<p>
   <img src="https://img.shields.io/badge/Next.js-16.2-040911?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16.2" />
   <img src="https://img.shields.io/badge/React-19.2-07101d?style=for-the-badge&logo=react&logoColor=38bdf8" alt="React 19.2" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-v4-07101d?style=for-the-badge&logo=tailwindcss&logoColor=38bdf8" alt="Tailwind CSS v4" />
@@ -14,7 +20,7 @@
   <img src="https://img.shields.io/badge/Lenis-Smooth_Scroll-07101d?style=for-the-badge&logoColor=e8724a" alt="Lenis Smooth Scroll" />
 </p>
 
-[Features](#-key-features) • [Architecture](#-architecture-diagram) • [Scroll Engine](#-scroll-animation-pipeline) • [Structure](#-project-structure) • [Getting Started](#-getting-started)
+[**Live Demo ↗**](https://ship-website.netlify.app/) • [Features](#-key-features) • [Architecture](#-architecture-diagram) • [Scroll Engine](#-scroll-animation-pipeline) • [Structure](#-project-structure) • [Getting Started](#-getting-started)
 
 </div>
 
@@ -222,6 +228,6 @@ npm run start   # Serve the production build locally
 
 <div align="center">
 
-Built with precision for **OceanNav** · [Mahesh-4017/Ship-Website](https://github.com/Mahesh-4017/Ship-Website)
+Built with precision for **OceanNav** · [Live Demo](https://ship-website.netlify.app/) · [Mahesh-4017/Ship-Website](https://github.com/Mahesh-4017/Ship-Website)
 
 </div>
