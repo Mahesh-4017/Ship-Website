@@ -1,35 +1,67 @@
 @import "tailwindcss";
 
-body,
-html {
-  overflow-x: hidden;
-  max-width: 100%;
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  --color-abyss: #040911;
+  --color-surface: #07101d;
+  --color-surface-elevated: #0b1729;
+  --color-line: rgba(148, 197, 255, 0.1);
+  --color-line-strong: rgba(148, 197, 255, 0.22);
+  --color-maritime: #38bdf8;
+  --color-maritime-soft: #7dd3fc;
+  --color-signal: #e8724a;
+  --color-signal-amber: #f59e0b;
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html,
+  body {
+    background-color: #040911;
+    color: #e2e8f0;
+    overflow-x: clip;
+    max-width: 100%;
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Let Lenis handle smooth scrolling without CSS conflict */
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::selection {
+    background: rgba(56, 189, 248, 0.28);
+    color: #f8fafc;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  }
 }
 
-/* Hide scrollbar but keep scrolling working */
-
-html,
-body {
-  scrollbar-width: none;
-  /* Firefox */
-  -ms-overflow-style: none;
-  /* IE & Edge */
-}
-
-/* Universal scrollbar hide to prevent blank layout space on Windows */
+/* Subtle custom scrollbar */
 ::-webkit-scrollbar {
-  width: 0px;
-  background: transparent;
-  display: none;
+  width: 6px;
 }
 
-* {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+::-webkit-scrollbar-track {
+  background: #040911;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 197, 255, 0.2);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.45);
 }
 
 .hide-scrollbar {
@@ -39,4 +71,86 @@ body {
 
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Shared architectural surfaces & utilities */
+.panel {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 23, 41, 0.72) 0%,
+    rgba(7, 16, 29, 0.84) 100%
+  );
+  border: 1px solid rgba(148, 197, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.panel-hover {
+  transition: border-color 280ms ease, transform 280ms ease, background-color 280ms ease, box-shadow 280ms ease;
+}
+
+.panel-hover:hover {
+  border-color: rgba(56, 189, 248, 0.3);
+  box-shadow: 0 20px 50px -24px rgba(14, 165, 233, 0.28);
+}
+
+.chart-grid {
+  background-image:
+    linear-gradient(rgba(148, 197, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 197, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.section-kicker {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+
+.text-gradient-maritime {
+  background-image: linear-gradient(115deg, #f8fafc 10%, #bae6fd 58%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes subtle-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes radar-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes loader-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
 }

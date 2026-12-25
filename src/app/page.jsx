@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import FirstSection from "@/sections/First-Section/page";
 import FourthSection from "@/sections/Fourth-Section/page";
 
-// Disable SSR since GSAP + canvas need browser APIs
+// Disable SSR since GSAP + canvas require browser APIs
 const ScrollAnimation = dynamic(
   () => import("@/components/ScrollAnimation/ScrollAnimation"),
   { ssr: false }
@@ -36,38 +36,38 @@ const FaqSection = dynamic(
 
 export default function Home() {
   return (
-    <main>
-      {/* id="overview" — canvas hero (wrapper since no <section> root) */}
+    <main className="bg-[#040911]">
+      {/* Hero — pinned aerial RoRo vessel frame sequence */}
       <div id="overview">
         <ScrollAnimation />
       </div>
 
-      {/* id="operations" is on the <section> tag inside FirstSection */}
+      {/* Operations — field photography & core telemetry pillars */}
       <FirstSection />
 
-      {/* id="fleet" — ezgif-2 canvas (wrapper since no <section> root) */}
+      {/* Fleet — pinned container ship bow frame sequence */}
       <div id="fleet">
         <ThirdSection />
       </div>
 
-      {/* id="routes" — ocean economy section */}
+      {/* Economy, port lifecycle, regulations & trade corridors */}
       <div id="routes">
         <FourthSection />
       </div>
 
-      {/* Vessel showcase — interactive fleet explorer */}
+      {/* Interactive vessel classification explorer */}
       <VesselSection />
 
-      {/* Live Map — SVG ocean traffic map */}
+      {/* Interactive global AIS traffic map */}
       <LiveMapSection />
 
-      {/* id="safety" is on the <section> tag inside StatsDashboard */}
+      {/* Industry benchmark KPIs & fleet utilization */}
       <StatsSection />
 
-      {/* Timeline — maritime history */}
+      {/* Scroll-scrubbed maritime innovation history */}
       <TimelineSection />
 
-      {/* FAQ */}
+      {/* Knowledge base FAQ */}
       <FaqSection />
     </main>
   );
